@@ -1,23 +1,22 @@
 package ru.example.targetesp;
 
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-/** World -> GUI проекция вручную (без OpenGL/GLU, т.к. в 26.2 сырой GL не поддерживается). */
+/** World -> GUI проекция вручную (без OpenGL/GLU). */
 public final class Projection {
     private Projection() {}
 
     /** @return {x, y} в GUI-координатах или null, если точка за камерой */
-    public static float[] toScreen(Vec3 world) {
+    public static float[] toScreen(Vec3 world, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
-        Camera cam = mc.gameRenderer.getMainCamera();
+        Entity cam = mc.getCameraEntity();
+        if (cam == null) return null;
 
-        // !!! Если здесь ошибка компиляции — это единственное место, где имена могут отличаться
-        // (position()/yRot()/xRot() у Camera). Поправь по подсказке IDE.
-        Vec3 pos = cam.position();
-        double yaw = Math.toRadians(cam.yRot());
-        double pitch = Math.toRadians(cam.xRot());
+        Vec3 pos = cam.getEyePosition(partialTick);
+        double yaw = Math.toRadians(cam.getViewYRot(partialTick));
+        double pitch = Math.toRadians(cam.getViewXRot(partialTick));
 
         double fx = -Math.sin(yaw) * Math.cos(pitch), fy = -Math.sin(pitch), fz = Math.cos(yaw) * Math.cos(pitch);
         double rx = -Math.cos(yaw), ry = 0, rz = -Math.sin(yaw);
