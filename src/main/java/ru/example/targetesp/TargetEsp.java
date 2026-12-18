@@ -63,7 +63,7 @@ public final class TargetEsp {
         // targetESPSPos: центр по половине высоты
         Vec3 p = target.getPosition(partialTick);
         double height = target.getBbHeight() / (target.isBaby() ? 1.75 : 1.0) / 2.0;
-        float[] s = Projection.toScreen(new Vec3(p.x, p.y + height, p.z));
+        float[] s = Projection.toScreen(new Vec3(p.x, p.y + height, p.z), partialTick);
         if (s == null) return;
 
         // drawTargets2D: масштаб от дистанции
