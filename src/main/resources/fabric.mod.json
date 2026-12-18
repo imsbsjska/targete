@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "targetesp",
+  "version": "${version}",
+  "name": "Target ESP",
+  "description": "2D target ESP (TriangleStipple) around the entity you attack.",
+  "authors": ["you"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.example.targetesp.TargetEspClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
